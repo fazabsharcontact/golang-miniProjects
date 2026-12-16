@@ -9,11 +9,23 @@ type Task struct {
 }
 
 func main() {
-	t := Task{
-		ID:        1,
-		Title:     "Learning golang",
-		Completed: false,
+	tasks := []Task{
+		{
+			ID:        1,
+			Title:     "Belajar Dasar Go",
+			Completed: true,
+		},
+		{
+			ID:        2,
+			Title:     "Belajar Syntax Go",
+			Completed: false,
+		},
+		{
+			ID:        3,
+			Title:     "Belajar Go Lanjutan",
+			Completed: false,
+		},
 	}
-	t.Completed = true
-	fmt.Printf("Task ID: %d:\n Task Tittle: %s\n Task Completed: %t\n", t.ID, t.Title, t.Completed)
+
+	fmt.Println(tasks)
 }
