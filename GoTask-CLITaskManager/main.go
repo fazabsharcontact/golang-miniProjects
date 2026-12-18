@@ -29,7 +29,9 @@ func main() {
 
 	fmt.Println("===== TASK LIST =====")
 
-	tasks = AddTask(tasks, "Belajar backend")
+	tasks = CompleteTask(tasks, 3)
+
+	// tasks = AddTask(tasks, "Belajar backend")
 
 	ListTasks(tasks)
 }
@@ -58,4 +60,16 @@ func AddTask(tasks []Task, title string) []Task {
 	}
 
 	return append(tasks, newTask)
+}
+
+func CompleteTask(tasks []Task, id int) []Task {
+	for i := range tasks {
+		if tasks[i].ID == id {
+			tasks[i].Completed = true
+			return tasks
+		}
+	}
+
+	fmt.Println("task tidak ditemukan.")
+	return tasks
 }
