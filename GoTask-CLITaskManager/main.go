@@ -27,5 +27,35 @@ func main() {
 		},
 	}
 
-	fmt.Println(tasks)
+	fmt.Println("===== TASK LIST =====")
+
+	tasks = AddTask(tasks, "Belajar backend")
+
+	ListTasks(tasks)
+}
+
+func ListTasks(tasks []Task) {
+	if len(tasks) == 0 {
+		fmt.Println("belum ada task.")
+		return
+	}
+
+	for _, t := range tasks {
+		fmt.Printf("ID: %d \n Title: %s \n Completed: %t\n", t.ID, t.Title, t.Completed)
+	}
+}
+
+func AddTask(tasks []Task, title string) []Task {
+	newID := 1
+	if len(tasks) > 0 {
+		newID = tasks[len(tasks)-1].ID + 1
+	}
+
+	newTask := Task{
+		ID:        newID,
+		Title:     title,
+		Completed: false,
+	}
+
+	return append(tasks, newTask)
 }
