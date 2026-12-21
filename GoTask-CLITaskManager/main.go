@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"strconv"
@@ -10,9 +11,9 @@ import (
 )
 
 type Task struct {
-	ID        int
-	Title     string
-	Completed bool
+	ID        int    `json:"id"`
+	Title     string `json:"title"`
+	Completed bool   `json:"completed"`
 }
 
 var menu = []string{"Add Task", "List Tasks", "Complete Task", "Delete Task", "Exit"}
@@ -159,4 +160,22 @@ func SaveTasks(tasks []Task) error {
 	}
 
 	return os.WriteFile("tasks.json", data, 0644)
+}
+
+func LoadTasks() ([]Task, error) {
+	data, err := os.ReadFile("tasks.json")
+	if err != nil {
+		if errors.Is(err, os.ErrNotExist) {
+			return []Task{}, nil
+		}
+
+		return nil, err
+	}
+
+	var tasks []Task
+	if err := json.Unmarshal(data, &tasks); err != nil {
+		return nil, err
+	}
+
+	return nil, err
 }
