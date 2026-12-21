@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"encoding/json"
 	"fmt"
 	"os"
 	"strconv"
@@ -149,4 +150,13 @@ func DeleteTask(tasks []Task, id int) []Task {
 
 	fmt.Println("task tidak ditemukan.")
 	return tasks
+}
+
+func SaveTasks(tasks []Task) error {
+	data, err := json.MarshalIndent(tasks, "", " ")
+	if err != nil {
+		return err
+	}
+
+	return os.WriteFile("tasks.json", data, 0644)
 }
