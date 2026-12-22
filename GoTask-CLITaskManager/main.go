@@ -19,22 +19,10 @@ type Task struct {
 var menu = []string{"Add Task", "List Tasks", "Complete Task", "Delete Task", "Exit"}
 
 func main() {
-	tasks := []Task{
-		{
-			ID:        1,
-			Title:     "Belajar Dasar Go",
-			Completed: true,
-		},
-		{
-			ID:        2,
-			Title:     "Belajar Syntax Go",
-			Completed: false,
-		},
-		{
-			ID:        3,
-			Title:     "Belajar Go Lanjutan",
-			Completed: false,
-		},
+	tasks, err := LoadTasks()
+	if err != nil {
+		fmt.Println("Gagal memuat data.")
+		return
 	}
 
 	reader := bufio.NewReader(os.Stdin)
@@ -53,6 +41,9 @@ func main() {
 			fmt.Print("Judul tugas: ")
 			title, _ := reader.ReadString('\n')
 			tasks = AddTask(tasks, strings.TrimSpace(title))
+			if err := SaveTasks(tasks); err != nil {
+				fmt.Println("Gagal menyimpan: ", err)
+			}
 		case 2:
 			ListTasks(tasks)
 		case 3:
@@ -61,6 +52,10 @@ func main() {
 			if err != nil {
 				fmt.Println("Masukan angka yang valid.\n")
 				continue
+			}
+
+			if err := SaveTasks(tasks); err != nil {
+				fmt.Println("Gagal menyimpan: ", err)
 			}
 
 			tasks = CompleteTask(tasks, id)
@@ -73,21 +68,19 @@ func main() {
 			}
 
 			tasks = DeleteTask(tasks, id)
+			if err := SaveTasks(tasks); err != nil {
+				fmt.Println("Gagal menyimpan: ", err)
+			}
 		case 5:
+			if err := SaveTasks(tasks); err != nil {
+				fmt.Println("Gagal menyimpan: ", err)
+			}
 			fmt.Println("Exit.")
 			return
 		default:
 			fmt.Println("Pilihan tidak valid.")
 		}
 	}
-
-	// fmt.Println("===== TASK LIST =====")
-
-	// tasks = DeleteTask(tasks, 5)
-	// // tasks = CompleteTask(tasks, 3)
-	// // tasks = AddTask(tasks, "Belajar backend")
-
-	// ListTasks(tasks)
 }
 
 func ShowMenu() {
@@ -177,5 +170,5 @@ func LoadTasks() ([]Task, error) {
 		return nil, err
 	}
 
-	return nil, err
+	return tasks, nil
 }
